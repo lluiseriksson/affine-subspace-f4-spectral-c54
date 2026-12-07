@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Independent Zero-Float Cross-Verifier for AIRR.SCIENCE ARR-2026-5WVW1BC9AM9QRTZS (Cycle 54).
-Independently exhausts ALL 65,536 subsets of F_4^2 to confirm exact C_4_bar = 8/9,
+Independently exhausts ALL 65,536 subsets of F_4^2 to confirm exact cross-column alpha_4_bar = 9/16 (global C_4_bar = 8/9),
 re-verifies the 1-line Matching Pair-Hit inequality and independent finer 40-step c = d grids,
 and cross-checks the universal hierarchy & exact endpoint sums.
 
@@ -32,7 +32,7 @@ def audit_self_ast() -> None:
 
 
 def indep_1_exhaustive_65536_f4_plane_cbar() -> None:
-    """Exhaust ALL 2^16 = 65,536 subsets of F_4^2 directly (no column-profile abstraction!) to confirm C_4_bar = 8/9."""
+    """Exhaust ALL 2^16 = 65,536 subsets of F_4^2 directly (no column-profile abstraction!) to confirm exact cross-column alpha_4_bar = 9/16 (global C_4_bar = 8/9)."""
     mul4 = [[0, 0, 0, 0], [0, 1, 2, 3], [0, 2, 3, 1], [0, 3, 1, 2]]
     nv_lines = [sum(1 << (4 * x + (mul4[s][x] ^ b)) for x in range(4)) for s in range(4) for b in range(4)]
     min_ratio = Fraction(10, 1)
@@ -57,7 +57,7 @@ def indep_1_exhaustive_65536_f4_plane_cbar() -> None:
     assert min_ratio == Fraction(9, 16)
     assert Fraction(1, 2) / min_ratio == Fraction(8, 9)
     assert tight_count > 0
-    print(f"[PASS] Indep Check 1: Exhaustive scan of all 65,536 subsets of F_4^2 confirms exact sharp C_4_bar = 8/9 ({tight_count} tight witnesses)!")
+    print(f"[PASS] Indep Check 1: Exhaustive scan of all 65,536 subsets of F_4^2 confirms exact cross-column alpha_4_bar = 9/16 (global C_4_bar = 8/9; {tight_count} cross-tight witnesses)!")
 
 
 def indep_2_matching_pairhit_deterministic_and_sorted_inequality() -> None:

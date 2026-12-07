@@ -35,8 +35,8 @@ def audit_self_ast() -> None:
 
 
 # ============================================================================
-# CHECK 1: THEOREM 1(A)-(B) — EXACT SHARP C_4_bar = 8/9 (70/70 ZERO-EXCEPTION!)
-#          AND ZERO-EXCEPTION C_5_bar = 5/8 (252/252!) + CHAR-2 ENERGY IDENTITY
+# CHECK 1: THEOREM 1(A)-(B) — CROSS-PLANE SHARP C_4_bar = 8/9 (70/70 ZERO-EXCEPTION!)
+#          AND GLOBAL SHARP C_5_bar = 5/8 (252/252!) + CHAR-2 ENERGY IDENTITY
 # ============================================================================
 
 def min_pairs(F: int, a: int) -> int:
@@ -62,7 +62,7 @@ def max_F_prof(q: int, prof: tuple) -> int:
 
 
 def check_1_theorem_1ab_exact_cbar_and_char2_energy() -> None:
-    # 1. Exact sharp C_4_bar = 8/9 (alpha_4_bar = 9/16) over ALL 70 sorted column profiles of F_4^2 (ZERO exceptions!):
+    # 1. Cross-column 2-plane sharp alpha_4_bar = 9/16 (global C_4_bar = 8/9) over ALL 70 sorted column profiles of F_4^2 (ZERO exceptions!):
     #    Within-column: B_within(a) >= (9/16) * gbar(a) * hbar(a) for all a in 0..4:
     #      a=0,1,4: gbar*hbar=0; a=2: B=1 >= (9/16)*(8/9)=1/2; a=3: B=3 >= (9/16)*2=9/8!
     for a in range(5):
@@ -127,7 +127,7 @@ def check_1_theorem_1ab_exact_cbar_and_char2_energy() -> None:
         assert 20 * Bc >= GH16, f"F_5^2 profile {prof} failed 4/5!"
         if 20 * Bc == GH16:
             tight5.append(prof)
-    assert cnt5 == 252 and (1, 1, 1, 1, 5) in tight5
+    assert cnt5 == 252 and len(tight5) == 1 and tight5[0] == (1, 1, 1, 1, 5)
 
     # 3. Characteristic-2 cross additive energy Newton-Maclaurin identity:
     #    2*(x + y + z)^2 - 6*(x*y + y*z + z*x) == (x - y)^2 + (y - z)^2 + (z - x)^2 >= 0!
@@ -135,7 +135,7 @@ def check_1_theorem_1ab_exact_cbar_and_char2_energy() -> None:
         for y in range(-2, 5):
             for z in range(-2, 5):
                 assert 2 * (x + y + z) ** 2 - 6 * (x * y + y * z + z * x) == (x - y) ** 2 + (y - z) ** 2 + (z - x) ** 2
-    print("[PASS] Check 1: Exact C_4_bar = 8/9 (70/70 ZERO-EXCEPTION, tight [2,2,2,4]), C_5_bar = 5/8 (252/252 ZERO-EXCEPTION), & Char-2 energy identity verified!")
+    print("[PASS] Check 1: Cross-plane sharp C_4_bar = 8/9 (70/70 ZERO-EXCEPTION, tight [2,2,2,4]), global sharp C_5_bar = 5/8 (252/252 ZERO-EXCEPTION, tight [1,1,1,1,5]), & Char-2 energy identity verified!")
 
 
 # ============================================================================

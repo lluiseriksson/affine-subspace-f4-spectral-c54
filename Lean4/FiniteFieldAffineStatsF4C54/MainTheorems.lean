@@ -18,7 +18,8 @@ for arbitrary coset counts, the universal finite-`n` pair-hit lower bounds for a
 and `η_0 = 330/1000` on `F_5^n, d ≥ 3`), the Max-2-Plane `b_on` Cap (`dropC54(4, 8, 3) = 537/2380`),
 and all 3 frontier dual certificates (`q = 4, d = 2`; `q = 4, d ≥ 3`; `q = 5, d ≥ 3`) plus
 `q = 4` overtaking `q = 3` and the universal `7/(40 q^2)` hierarchy are computed directly inside
-the Lean 4 kernel with ZERO hardcoded tables.
+the Lean 4 kernel with ZERO hardcoded `drop` lookup tables (four proved finite-geometry caps
+from `ARR-2026-3B4WPVV1XE93A81S` are encoded as named guards inside `planarN1UbC54` and `dropC54`).
 -/
 
 namespace FiniteFieldAffineStatsF4C54
@@ -697,10 +698,10 @@ def popcount4 (x : Nat) : Nat :=
   (x &&& 1) + ((x >>> 1) &&& 1) + ((x >>> 2) &&& 1) + ((x >>> 3) &&& 1)
 
 set_option maxRecDepth 16384 in
-/-- (5) Theorem 1(A) — Exact sharp `C_4_bar = 8/9` (`alpha_4_bar = 9/16`) across ALL 70 sorted
-    column profiles of `F_4^2` with ZERO exceptions, within-column bound for `a ∈ {0..4}`,
-    unique tight profile `(2, 2, 2, 4)`, and explicit bitmask witness `mask = 13727` (`F = 4`,
-    `B_cross = 12`, `GH_9 = 192`, `16 * 12 = 192`). -/
+/-- (5) Theorem 1(A) — Exact cross-column 2-plane sharp `alpha_4_bar = 9/16` (global `C_4_bar = 8/9`)
+    across ALL 70 sorted column profiles of `F_4^2` with ZERO exceptions, within-column bound for
+    `a ∈ {0..4}`, unique cross-tight profile `(2, 2, 2, 4)`, and explicit bitmask witness
+    `mask = 13727` (`F = 4`, `B_cross = 12`, `GH_9 = 192`, `16 * 12 = 192`). -/
 theorem thm1a_f4_cbar_8_9_all_70_profiles_zero_exception :
     allNat 5 (fun a =>
       let Bv := if a < 4 then a * (a - 1) / 2 else 0
@@ -1383,8 +1384,8 @@ theorem thm3_pz_line_measure_quadratic_identity {R : Type} [OrderedCommRing R] (
     ) = evalR Q muY (.varX * (.varX + .varY)) := by
   exact bexpr_eq_of_normR Q muY _ _ (by decide)
 
-/-- (13) Theorem 3 — Exact zero-error finite-`n` upper bound on `E[L_full(W)]` for EVERY nonempty
-    `A ⊆ F_q^n` (`1 ≤ A ≤ q^n`, `keep ≤ 1000`). -/
+/-- (13) Section 1.1 / Theorem 1 — Exact zero-error finite-`n` line-to-pair inequality for EVERY
+    nonempty `A ⊆ F_q^n` (`1 ≤ A ≤ q^n`, `keep ≤ 1000`): `μ_line(A) ≥ (keep/1000) α^2 ⇒ |B| ≤ (1 - keep/1000) |A|^2`. -/
 theorem thm3_finite_n_zero_error_lfull_bound (A qn keep : Int)
     (hA : 1 ≤ A) (hAqn : A ≤ qn) (hkeep1 : keep ≤ 1000) :
     (keep * A * A - 1000 * A) * qn ≤ keep * A * A * (qn - 1) := by

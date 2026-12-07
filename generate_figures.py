@@ -37,7 +37,7 @@ rp4 = 0.6693
 rm4 = 0.3307
 sig4 = ((1.0 - eta4) ** 2 - rm4) / (1.0 - rm4)
 
-mu_vals = np.linspace(1.632, 2.90, 250)
+mu_vals = np.linspace(rp4 / 0.410, 2.90, 250)
 var_vals = np.maximum(0.0, mu_vals - sig4 * mu_vals ** 2)
 cant_vals = var_vals / (var_vals + (mu_vals - 1.0) ** 2)
 nt_vals = np.minimum(1.0, rm4 * mu_vals)
