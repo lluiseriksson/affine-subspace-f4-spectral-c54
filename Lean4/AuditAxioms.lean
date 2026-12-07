@@ -1,0 +1,26 @@
+import FiniteFieldAffineStatsF4C54
+
+open FiniteFieldAffineStatsF4C54
+
+-- Audit all 20 main theorems: must use ONLY core axioms (propext, Quot.sound) or zero axioms.
+-- ZERO sorryAx, ZERO Classical.choice, ZERO Lean.ofReduceBool, ZERO Lean.trustCompiler!
+#print axioms BExpr.norm_eval
+#print axioms bexpr_nonneg_of_norm
+#print axioms OrderedCommRing.norm_evalR
+#print axioms OrderedCommRing.bexpr_nonneg_of_normR
+#print axioms thm1a_f4_cbar_8_9_all_70_profiles_zero_exception
+#print axioms thm1b_f5_cbar_5_8_all_252_profiles_zero_exception
+#print axioms thm1_char2_cross_energy_newton_maclaurin_ring
+#print axioms thm1_matching_pairhit_universal_indicator_and_finite_n_pairs
+#print axioms thm1c_f4_eta_249_stability_1line_matching_and_20step_cantelli
+#print axioms thm1d_f5_d3_eta_330_stability_1line_matching_and_20step_cantelli
+#print axioms thm2_max2plane_b_on_cap_and_dropC54_lift_verified
+#print axioms thm3_pz_line_measure_quadratic_identity
+#print axioms thm3_finite_n_zero_error_lfull_bound
+#print axioms thm3_parabola_peak_identity
+#print axioms thm3_concavity_rational_convexity_identity
+#print axioms thm3_drop_jp_strictly_increasing
+#print axioms thm3_q4_d2_two_ninths_verified
+#print axioms thm3_q4_d3_seven_twentyfourths_verified
+#print axioms thm3_q5_d3_seventeen_twentyfifths_verified
+#print axioms thm3_q4_overtakes_q3_and_universal_seven_fortieths_verified
